@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Browse phones | ReCell Nepal{% endblock %}
+{% block content %}
+<div class="section-header"><div><p class="page-lead">Find the right device</p><h1>Browse phones</h1></div><a href="{% url 'marketplace:create_listing' %}" class="btn btn-secondary">Sell a phone</a></div>
+<form method="get" class="filter-bar">{{ form.q }}<input type="text" name="brand" value="{{ request.GET.brand }}" placeholder="Brand (e.g. Apple)">{{ form.condition }}<input type="number" name="min_price" value="{{ request.GET.min_price }}" placeholder="Minimum price"><input type="number" name="max_price" value="{{ request.GET.max_price }}" placeholder="Maximum price"><input type="text" name="ram" value="{{ request.GET.ram }}" placeholder="RAM (e.g. 6GB)"><input type="text" name="storage" value="{{ request.GET.storage }}" placeholder="Storage (e.g. 128GB)">{{ form.sort }}<button type="submit" class="btn btn-primary">Search</button><a href="{% url 'marketplace:mobile_list' %}" class="btn btn-ghost">Reset</a></form>
+<div class="mobile-grid">
+  {% for mobile in page_obj %}
+    <div class="mobile-card market-price-card"><a href="{% url 'marketplace:mobile_detail' mobile.pk %}">{% with images=mobile.images.all %}{% if images %}<img src="{{ images.0.image.url }}" alt="{{ mobile.brand }} {{ mobile.model_name }}">{% else %}<div class="mobile-card-placeholder">No image available</div>{% endif %}{% endwith %}<div class="mobile-card-body"><h3>{{ mobile.brand }} {{ mobile.model_name }}</h3><p class="price">Rs. {{ mobile.price }}</p><p class="meta">{{ mobile.condition|title }} &middot; {{ mobile.ram_gb }}GB / {{ mobile.storage_gb }}GB</p><p class="meta">{{ mobile.location }}</p></div></a>
+      {% if user.is_authenticated %}
+        {% with market_price=mobile.new_market_price %}{% if market_price and market_price.price > 0 %}<div class="market-price-popover"><span>Today’s new price</span><strong>Rs. {{ market_price.price }}</strong>{% if market_price.source %}<small>Source: {{ market_price.source }}</small>{% endif %}<small>Checked {{ market_price.checked_at|date:"j M Y" }}</small></div>{% endif %}{% endwith %}
+        <form method="post" action="{% url 'marketplace:toggle_wishlist' mobile.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="btn-wishlist {% if mobile.pk in wishlist_ids %}active{% endif %}">{% if mobile.pk in wishlist_ids %}♥ Saved{% else %}♡ Save{% endif %}</button></form>
+      {% endif %}
+    </div>
+  {% empty %}<p class="empty-state">No phones matched your search. Try changing your filters.</p>{% endfor %}
+</div>
+{% if page_obj.paginator.num_pages > 1 %}<div class="pagination">{% if page_obj.has_previous %}<a href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">&larr; Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">Next &rarr;</a>{% endif %}</div>{% endif %}
+{% endblock %}

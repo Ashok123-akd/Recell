@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete Listing{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h1>Delete this listing?</h1>
+    <p>{{ mobile }} — this cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete it</button>
+        <a href="{% url 'marketplace:mobile_detail' mobile.pk %}" class="btn btn-ghost">Cancel</a>
+    </form>
+</section>
+{% endblock %}

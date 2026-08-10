@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if editing %}Edit Listing{% else %}Sell Your Phone{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="listing-form-container">
+
+    <h1>
+        {% if editing %}
+            Edit Your Listing
+        {% else %}
+            Sell Your Phone
+        {% endif %}
+    </h1>
+
+    <form method="post"
+          enctype="multipart/form-data"
+          class="styled-form">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-row">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="field-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+
+            </div>
+        {% endfor %}
+
+        <div class="form-row">
+
+            <label for="id_images">
+                Phone Photos
+            </label>
+
+            <input
+                type="file"
+                name="images"
+                id="id_images"
+                accept="image/*"
+                multiple
+            >
+
+            <small>
+                You can select multiple photos of your phone.
+            </small>
+
+        </div>
+
+        {% if editing and existing_images %}
+            <div class="existing-images">
+
+                <h3>Existing Photos</h3>
+
+                <div class="image-grid">
+
+                    {% for image in existing_images %}
+                        <div class="image-item">
+                            <img
+                                src="{{ image.image.url }}"
+                                alt="{{ mobile.brand }} {{ mobile.model_name }}"
+                            >
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        {% endif %}
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            {% if editing %}
+                Save Changes
+            {% else %}
+                List My Phone
+            {% endif %}
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

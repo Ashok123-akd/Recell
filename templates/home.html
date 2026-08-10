@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}ReCell Nepal | Pre-owned phones you can trust{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>A smarter way to find your next phone.</h1>
+  <p>Shop quality pre-owned phones from people nearby, with the details you need to buy confidently.</p>
+  <div class="hero-actions"><a href="{% url 'marketplace:mobile_list' %}" class="btn btn-primary">Browse phones</a><a href="{% url 'marketplace:create_listing' %}" class="btn btn-secondary">Sell your phone</a></div>
+</section>
+<div class="chat-launcher" data-chat-widget>
+  <button type="button" class="chat-launcher-button" data-chat-toggle aria-expanded="false" aria-controls="recell-chat-panel" aria-label="Open ReCell Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 9.5h9m-9 4h5m-7.7 6.1 1.2-2.5A7.5 7.5 0 0 1 4.5 11 7.5 7.5 0 0 1 12 3.5a7.5 7.5 0 0 1 7.5 7.5 7.5 7.5 0 0 1-7.5 7.5c-.8 0-1.6-.1-2.3-.4l-2.9 1.5Z"/><circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg><span class="chat-launcher-label">Chat with us</span></button>
+  <section id="recell-chat-panel" class="chat-agent" aria-labelledby="chat-title" hidden data-browse-url="{% url 'marketplace:mobile_list' %}" data-sell-url="{% url 'marketplace:create_listing' %}" data-contact-url="{% url 'contact' %}">
+    <div class="chat-intro"><div><span class="chat-kicker">RECELl CHAT</span><h2 id="chat-title">How can we help?</h2></div><button type="button" class="chat-close" data-chat-toggle aria-label="Close ReCell Chat">&times;</button><p>Ask about buying, selling, payments, or support.</p></div>
+    <div class="chat-window" data-chat-window><div class="chat-messages" data-chat-messages aria-live="polite"><div class="chat-bubble chat-bubble-agent">Hi! I’m ReCell Chat. What can I help you with today?</div></div><div class="chat-quick-actions" data-chat-actions><button type="button" data-chat-intent="buy">Buy a phone</button><button type="button" data-chat-intent="sell">Sell my phone</button><button type="button" data-chat-intent="payment">Payment help</button><button type="button" data-chat-intent="support">Support</button></div><form class="chat-form" data-chat-form><label class="sr-only" for="chat-input">Ask ReCell Chat</label><input id="chat-input" name="message" type="text" placeholder="Type your question..." autocomplete="off"><button type="submit" aria-label="Send message">Send</button></form></div>
+  </section>
+</div>
+<section class="section">
+  <div class="section-header"><div><p class="page-lead">Freshly added</p><h2>Newest listings</h2></div><a href="{% url 'marketplace:mobile_list' %}">View all &rarr;</a></div>
+  <div class="mobile-grid">
+    {% for mobile in latest_mobiles %}
+      <a href="{% url 'marketplace:mobile_detail' mobile.pk %}" class="mobile-card">
+        {% with images=mobile.images.all %}{% if images %}<img src="{{ images.0.image.url }}" alt="{{ mobile.brand }} {{ mobile.model_name }}">{% else %}<div class="mobile-card-placeholder">No image available</div>{% endif %}{% endwith %}
+        <div class="mobile-card-body"><h3>{{ mobile.brand }} {{ mobile.model_name }}</h3><p class="price">Rs. {{ mobile.price }}</p><p class="meta">{{ mobile.condition|title }} &middot; {{ mobile.ram_gb }}GB / {{ mobile.storage_gb }}GB</p></div>
+      </a>
+    {% empty %}<p class="empty-state">No listings yet — be the first to <a href="{% url 'marketplace:create_listing' %}">sell a phone</a>.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

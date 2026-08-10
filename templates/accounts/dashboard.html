@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}My Listings{% endblock %}
+{% block content %}
+<div class="section-header">
+    <h1>My Listings</h1>
+    <a href="{% url 'marketplace:create_listing' %}" class="btn btn-primary">+ New Listing</a>
+</div>
+<div class="mobile-grid">
+    {% for mobile in listings %}
+        <a href="{% url 'marketplace:mobile_detail' mobile.pk %}" class="mobile-card">
+            {% with images=mobile.images.all %}
+                {% if images %}
+                    <img src="{{ images.0.image.url }}" alt="{{ mobile }}">
+                {% else %}
+                    <div class="mobile-card-placeholder">No Image</div>
+                {% endif %}
+            {% endwith %}
+            <div class="mobile-card-body">
+                <h3>{{ mobile.brand }} {{ mobile.model_name }}</h3>
+                <p class="price">Rs. {{ mobile.price }}</p>
+                {% if mobile.is_sold %}<span class="badge sold">SOLD</span>{% endif %}
+            </div>
+        </a>
+    {% empty %}
+        <p class="empty-state">You haven't listed any phones yet.</p>
+    {% endfor %}
+</div>
+
+<section class="account-purchases">
+    <div class="section-header">
+        <h2>Recent Purchases</h2>
+        <a href="{% url 'accounts:purchases' %}">View all purchases &rarr;</a>
+    </div>
+    <div class="purchase-list">
+        {% for payment in purchases|slice:":3" %}
+            <article class="purchase-card">
+                <div>
+                    <h3>{{ payment.mobile }}</h3>
+                    <p>Rs. {{ payment.amount }}</p>
+                </div>
+                <span class="delivery-status delivery-{{ payment.delivery_status }}">{{ payment.get_delivery_status_display }}</span>
+            </article>
+        {% empty %}
+            <p class="empty-state">Your verified and pending QR payments will appear here.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

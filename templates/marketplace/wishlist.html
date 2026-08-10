@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Wishlist{% endblock %}
+{% block content %}
+<h1>My Wishlist</h1>
+<div class="mobile-grid">
+    {% for item in items %}
+        <a href="{% url 'marketplace:mobile_detail' item.mobile.pk %}" class="mobile-card">
+            {% with images=item.mobile.images.all %}
+                {% if images %}
+                    <img src="{{ images.0.image.url }}" alt="{{ item.mobile }}">
+                {% else %}
+                    <div class="mobile-card-placeholder">No Image</div>
+                {% endif %}
+            {% endwith %}
+            <div class="mobile-card-body">
+                <h3>{{ item.mobile.brand }} {{ item.mobile.model_name }}</h3>
+                <p class="price">Rs. {{ item.mobile.price }}</p>
+            </div>
+        </a>
+    {% empty %}
+        <p class="empty-state">Your wishlist is empty. <a href="{% url 'marketplace:mobile_list' %}">Browse phones</a>.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ mobile.brand }} {{ mobile.model_name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="mobile-detail">
+
+    <!-- Phone Images -->
+
+    <div class="mobile-images">
+
+        {% if mobile.images.all %}
+
+            <div class="main-image">
+
+                {% with first_image=mobile.images.all|first %}
+
+                    {% if first_image %}
+                        <img
+                            src="{{ first_image.image.url }}"
+                            alt="{{ mobile.brand }} {{ mobile.model_name }}"
+                        >
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+            <div class="image-gallery">
+
+                {% for image in mobile.images.all %}
+
+                    <div class="gallery-item">
+                        <img
+                            src="{{ image.image.url }}"
+                            alt="{{ mobile.brand }} {{ mobile.model_name }}"
+                        >
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-image">
+                <p>No photos available.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Phone Information -->
+
+    <div class="detail-info">
+
+        <h1>
+            {{ mobile.brand }} {{ mobile.model_name }}
+        </h1>
+
+        <p class="price large">
+            Rs. {{ mobile.price }}
+        </p>
+
+        {% if mobile.status == "sold" %}
+            <span class="badge sold">SOLD</span>
+        {% endif %}
+
+
+        <table class="spec-table">
+
+            <tr>
+                <th>Condition</th>
+                <td>{{ mobile.get_condition_display }}</td>
+            </tr>
+
+            <tr>
+                <th>RAM</th>
+                <td>{{ mobile.ram_gb }} GB</td>
+            </tr>
+
+            <tr>
+                <th>Storage</th>
+                <td>{{ mobile.storage_gb }} GB</td>
+            </tr>
+
+            <tr>
+                <th>Color</th>
+                <td>{{ mobile.color|default:"-" }}</td>
+            </tr>
+
+            <tr>
+                <th>Purchase Year</th>
+                <td>{{ mobile.purchase_year|default:"-" }}</td>
+            </tr>
+
+            <tr>
+                <th>Battery Health</th>
+                <td>
+                    {{ mobile.battery_health|default:"-" }}%
+                </td>
+            </tr>
+
+            <tr>
+                <th>Location</th>
+                <td>
+                    {{ mobile.location|default:"-" }}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td>
+                    {{ mobile.get_status_display }}
+                </td>
+            </tr>
+
+        </table>
+
+
+        <h3>Description</h3>
+
+        <p>
+            {{ mobile.description|linebreaks }}
+        </p>
+
+
+        <h3>Seller</h3>
+
+        <p>
+            {{ mobile.seller.username }}
+        </p>
+
+
+        <!-- Actions -->
+
+        <div class="detail-actions">
+
+            {% if user.is_authenticated %}
+
+                {% if user == mobile.seller %}
+
+                    <a
+                        href="{% url 'marketplace:edit_listing' mobile.pk %}"
+                        class="btn btn-secondary"
+                    >
+                        Edit
+                    </a>
+
+                    <a
+                        href="{% url 'marketplace:delete_listing' mobile.pk %}"
+                        class="btn btn-danger"
+                    >
+                        Delete
+                    </a>
+
+                    {% if mobile.status != "sold" %}
+
+                        <a
+                            href="{% url 'marketplace:mark_as_sold' mobile.pk %}"
+                            class="btn btn-ghost"
+                        >
+                            Mark as Sold
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    {% if mobile.status == "available" %}
+                        {% if buyer_payment %}
+                            <span class="payment-status payment-status-{{ buyer_payment.status }}">
+                                Payment {{ buyer_payment.get_status_display }}
+                            </span>
+                        {% else %}
+                            <a
+                                href="{% url 'marketplace:submit_payment' mobile.pk %}"
+                                class="btn btn-primary"
+                            >
+                                Buy Now — Pay by QR
+                            </a>
+                        {% endif %}
+                    {% endif %}
+
+                    <form
+                        method="post"
+                        action="{% url 'marketplace:toggle_wishlist' mobile.pk %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn btn-secondary"
+                        >
+                            {% if in_wishlist %}
+                                ♥ Remove from Wishlist
+                            {% else %}
+                                ♡ Add to Wishlist
+                            {% endif %}
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            {% else %}
+
+                <a
+                    href="{% url 'accounts:login' %}"
+                    class="btn btn-primary"
+                >
+                    Login to contact seller
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

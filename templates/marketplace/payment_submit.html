@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Pay for {{ mobile }}{% endblock %}
+{% block content %}
+<section class="section narrow payment-page">
+    {% if not intent_confirmed %}
+        <span class="chat-kicker">SECURE CHECKOUT</span>
+        <h1>Confirm your purchase</h1>
+        <p class="payment-intro">Before we show the payment QR, please confirm that you are ready to purchase <strong>{{ mobile }}</strong> for <strong>Rs. {{ mobile.price }}</strong>.</p>
+        <div class="payment-intent-card"><h3>What happens next?</h3><ol><li>You confirm your purchase intent.</li><li>The payment QR and reference form become available.</li><li>Our team verifies your payment before delivery begins.</li></ol><p class="payment-note">This confirmation does not charge you. Please only continue when you are ready to complete payment.</p></div>
+        <form method="post" class="styled-form">{% csrf_token %}<input type="hidden" name="confirm_intent" value="1"><label class="intent-check"><input type="checkbox" name="serious_buyer"> <span>I intend to purchase this phone and will submit a genuine payment reference.</span></label><button type="submit" class="btn btn-primary">Continue to secure payment</button></form>
+    {% else %}
+        <span class="chat-kicker">SECURE CHECKOUT</span>
+        <h1>Pay by QR</h1>
+        <p class="payment-intro">Scan the QR code to pay <strong>Rs. {{ mobile.price }}</strong> for {{ mobile }}.</p>
+        <div class="payment-qr-card"><img src="{% static 'images/QR.jpeg' %}" alt="Bank payment QR code"><p>Amount to pay: <strong>Rs. {{ mobile.price }}</strong></p></div>
+        <p class="payment-note">After paying, enter your transaction reference below. An administrator will verify it before delivery begins.</p>
+        <form method="post" enctype="multipart/form-data" class="styled-form">{% csrf_token %}{% for field in form %}<div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}<button type="submit" class="btn btn-primary">Submit payment for verification</button></form>
+    {% endif %}
+</section>
+{% endblock %}

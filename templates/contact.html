@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+<img class="page-banner" src="{% static 'images/Banner3.jpeg' %}" alt="ReCell Shop">
+<section class="section narrow page-copy">
+    <h1>Contact Us</h1>
+    <p>Need help with a listing, a QR payment, or a delivery update? Our support team is here to help.</p>
+    <p>Have a question or found a problem with a listing? Reach out — we'd love to hear from you.</p>
+    <ul class="contact-list">
+        <li>Email: support@secondhandmobile.example</li>
+        <li>Phone: +977-9800000000</li>
+        <li>Location: Kathmandu, Nepal</li>
+    </ul>
+
+    <h2>Find us</h2>
+    <div class="contact-map">
+        <iframe
+            src="https://www.google.com/maps?q=New+Road,+Kathmandu,+Nepal&output=embed"
+            title="Map showing New Road, Kathmandu, Nepal"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <h2>Payment and delivery support</h2>
+    <p>After you submit your QR payment reference, please allow time for manual verification. Once it is verified, you will receive a confirmation email and can follow delivery progress from <a class="inline-link" href="{% url 'accounts:purchases' %}">My Purchases</a>.</p>
+
+    <h2>Reporting a listing</h2>
+    <p>If a listing contains inaccurate information or raises a concern, email us with the listing name and a short description. We will review it as soon as possible.</p>
+</section>
+{% endblock %}

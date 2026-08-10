@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Purchases{% endblock %}
+{% block content %}
+<div class="section-header">
+    <div>
+        <h1>My Purchases</h1>
+        <p class="page-lead">Track your QR payments and delivery progress.</p>
+    </div>
+</div>
+<div class="purchase-list purchase-list-full">
+    {% for payment in purchases %}
+        <article class="purchase-card">
+            {% with image=payment.mobile.images.all|first %}
+                {% if image %}<img src="{{ image.image.url }}" alt="{{ payment.mobile }}">{% endif %}
+            {% endwith %}
+            <div class="purchase-details">
+                <h2><a href="{% url 'marketplace:mobile_detail' payment.mobile.pk %}">{{ payment.mobile }}</a></h2>
+                <p class="price">Rs. {{ payment.amount }}</p>
+                <p>Payment reference: {{ payment.payment_reference }}</p>
+                <p>Submitted: {{ payment.submitted_at|date:"j M Y, g:i a" }}</p>
+            </div>
+            <div class="purchase-progress">
+                <span class="payment-status payment-status-{{ payment.status }}">{{ payment.get_status_display }}</span>
+                <span class="delivery-status delivery-{{ payment.delivery_status }}">{{ payment.get_delivery_status_display }}</span>
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty-state">You have not purchased a phone yet. Browse available phones to get started.</p>
+    {% endfor %}
+</div>
+{% endblock %}
