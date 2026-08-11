@@ -10,6 +10,7 @@
     />
     <title>{% block title %}ReCell Nepal{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/logo-override.css' %}" />
     <style>
       :root {
         --primary: #eb7a00;
@@ -513,7 +514,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="{% url 'home' %}" class="logo" aria-label="ReCell home"
-          ><img src="{% static 'images/logo.png.png' %}" alt="" /><span
+          ><img src="{% static 'images/icon.png' %}" alt="" /><span
             >ReCell<span class="logo-domain">.np</span></span
           ></a
         >
