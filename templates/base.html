@@ -2,80 +2,705 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Buy and sell pre-owned phones with confidence on ReCell Nepal.">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Buy and sell pre-owned phones with confidence on ReCell Nepal."
+    />
     <title>{% block title %}ReCell Nepal{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
     <style>
-      :root { --primary:#eb7a00; --primary-dark:#bd6200; }
-      .logo-domain,.inline-link,.section-header>a,.pagination a,.price,.footer-links a:hover,.main-nav>a:not(.nav-cta):hover,.account-menu summary:hover { color:#eb7a00; }
-      .nav-cta,.btn-primary { background:#eb7a00; } .nav-cta:hover,.btn-primary:hover { background:#bd6200; }
-      .btn-secondary { background:#fff1df; color:#a95300; } .btn-secondary:hover { background:#ffe2bf; }
-      .btn-wishlist:hover,.btn-wishlist.active { background:#fff5e8; color:#eb7a00; }
-      .hero { background:linear-gradient(115deg,rgba(61,35,12,.98),rgba(189,98,0,.88)),url('{% static 'images/Banner2.jpeg' %}') center/cover; }
-      .hero p { color:#fff0db; } .hero .btn-primary { color:#a95300; } .hero .btn-primary:hover { background:#fff7ed; }
-      .mobile-card:hover { border-color:#f3c58e; } .payment-qr-card { border-color:#eb7a00; } .empty-state a { color:#eb7a00; }
-      .filter-bar input:focus,.filter-bar select:focus,.styled-form input:focus,.styled-form select:focus,.styled-form textarea:focus { border-color:#eb7a00; box-shadow:0 0 0 3px rgba(235,122,0,.14); }
-      .site-footer { background:#172235; color:#b9c3d2; padding:46px 0 24px; }
-      .footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1.3fr 1fr; gap:34px; }
-      .footer-column h3 { color:#fff; font-size:1rem; margin-bottom:14px; letter-spacing:0; }
-      .footer-brand { display:flex; align-items:center; gap:10px; color:#fff; font:800 1.35rem/1 Manrope,sans-serif; }
-      .footer-brand img { width:42px; height:42px; object-fit:contain; }
-      .contact-map { width:100%; overflow:hidden; margin:22px 0 30px; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); background:#fff; }
-      .contact-map iframe { display:block; width:100%; height:340px; border:0; }
-      .chat-agent { display:grid; grid-template-columns:.9fr 1.1fr; gap:28px; align-items:center; margin:38px 0 52px; padding:28px; border:1px solid #f3d4ad; border-radius:20px; background:linear-gradient(135deg,#fffaf3,#fff); box-shadow:var(--shadow); }
-      .chat-kicker { color:#eb7a00; font-size:.72rem; font-weight:800; letter-spacing:.13em; }.chat-intro h2 { margin:8px 0 10px; font-size:clamp(1.45rem,3vw,2rem); }.chat-intro p { max-width:320px; color:var(--muted); }
-      .chat-window { overflow:hidden; border:1px solid #eadfd2; border-radius:16px; background:#fff; }.chat-messages { display:grid; gap:9px; min-height:126px; max-height:220px; overflow:auto; padding:16px; background:#fffaf5; }.chat-bubble { width:fit-content; max-width:88%; padding:9px 12px; border-radius:12px; font-size:.87rem; line-height:1.45; }.chat-bubble-agent { background:#fff; border:1px solid #f0dfca; color:#37465b; }.chat-bubble-user { margin-left:auto; background:#eb7a00; color:#fff; }.chat-quick-actions { display:flex; flex-wrap:wrap; gap:7px; padding:11px 14px 4px; }.chat-quick-actions button { padding:7px 10px; border:1px solid #f0c892; border-radius:999px; background:#fffaf3; color:#a95300; cursor:pointer; font-size:.78rem; font-weight:700; }.chat-quick-actions button:hover { background:#eb7a00; color:#fff; }.chat-form { display:flex; gap:8px; padding:11px 14px 14px; }.chat-form input { min-width:0; flex:1; padding:10px 11px; border:1px solid #d8e1eb; border-radius:9px; outline:0; }.chat-form input:focus { border-color:#eb7a00; box-shadow:0 0 0 3px rgba(235,122,0,.12); }.chat-form button { padding:9px 14px; border:0; border-radius:9px; background:#eb7a00; color:#fff; cursor:pointer; font-weight:700; }.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-      @media(max-width:700px) { .chat-agent { grid-template-columns:1fr; margin:28px 0 40px; padding:20px; } }
-      .footer-description { margin-top:14px; max-width:260px; font-size:.88rem; line-height:1.7; }
-      .footer-list { display:grid; gap:8px; list-style:none; font-size:.88rem; }
-      .footer-list a:hover { color:#eb7a00; } .footer-contact { display:grid; gap:8px; list-style:none; font-size:.88rem; }
-      .footer-contact strong { color:#fff; font-weight:600; } .social-links { display:flex; gap:8px; margin-top:10px; }
-      .social-links a { display:grid; place-items:center; width:34px; height:34px; border:1px solid #40506a; border-radius:50%; color:#fff; font-size:.78rem; font-weight:700; }
-      .social-links a:hover { border-color:#eb7a00; background:#eb7a00; } .footer-bottom { display:flex; justify-content:space-between; gap:20px; margin-top:38px; padding-top:18px; border-top:1px solid #334159; font-size:.8rem; }
-      @media(max-width:800px) { .footer-grid { grid-template-columns:repeat(2,1fr); } } @media(max-width:500px) { .footer-grid { grid-template-columns:1fr; gap:24px; } .footer-bottom { flex-direction:column; gap:5px; } }
-      .chat-launcher { position:fixed; right:24px; bottom:24px; z-index:30; }
-      .chat-launcher-button { display:flex; align-items:center; gap:9px; padding:12px 16px 12px 13px; border:0; border-radius:999px; background:#eb7a00; color:#fff; box-shadow:0 10px 24px rgba(145,73,0,.28); cursor:pointer; font-weight:700; }
-      .chat-launcher-button:hover { background:#bd6200; transform:translateY(-2px); }.chat-launcher-button svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }.chat-agent { position:absolute; right:0; bottom:62px; display:grid; grid-template-columns:1fr; gap:14px; width:min(390px,calc(100vw - 32px)); margin:0; padding:20px; border:1px solid #f3d4ad; border-radius:18px; background:linear-gradient(135deg,#fffaf3,#fff); box-shadow:0 18px 42px rgba(15,35,63,.18); }.chat-intro { position:relative; }.chat-intro h2 { margin:6px 0 4px; font-size:1.45rem; }.chat-close { position:absolute; right:0; top:-5px; width:30px; height:30px; border:0; border-radius:50%; background:#fff1df; color:#a95300; cursor:pointer; font-size:1.4rem; line-height:1; }.chat-launcher .chat-agent[hidden] { display:none; }
-      @media(max-width:700px) { .chat-launcher { right:16px; bottom:16px; }.chat-launcher-label { display:none; }.chat-launcher-button { width:52px; height:52px; justify-content:center; padding:0; }.chat-agent { bottom:64px; right:-1px; padding:16px; } }
-      .chat-launcher .chat-agent[hidden] { display:none !important; }
-      .chat-launcher.is-open .chat-launcher-button { border-radius:50%; width:46px; height:46px; justify-content:center; padding:0; }
-      .chat-launcher.is-open .chat-launcher-label { display:none; }
-      .chat-typing { color:#9a6b3a; font-style:italic; animation:chatPulse 1s ease-in-out infinite; }
-      .market-price-card { position:relative; }.market-price-popover { position:absolute; left:14px; right:14px; top:176px; z-index:4; display:grid; gap:2px; padding:12px 14px; border:1px solid #f3c58e; border-radius:11px; background:#fffaf3; box-shadow:0 12px 24px rgba(145,73,0,.18); opacity:0; pointer-events:none; transform:translateY(6px); transition:opacity .18s,transform .18s; }.market-price-card:hover .market-price-popover,.market-price-card:focus-within .market-price-popover { opacity:1; transform:translateY(0); }.market-price-popover span { color:#a95300; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }.market-price-popover strong { color:#eb7a00; font-size:1.15rem; }.market-price-popover small { color:#8b735c; font-size:.72rem; }
-      @keyframes chatPulse { 0%,100% { opacity:.45; } 50% { opacity:1; } }
-      .payment-intent-card { margin:22px 0; padding:22px; border:1px solid #f3d4ad; border-radius:14px; background:#fffaf3; }.payment-intent-card h3 { margin-bottom:10px; }.payment-intent-card ol { display:grid; gap:7px; padding-left:20px; color:#53657d; }.intent-check { display:flex!important; align-items:flex-start; gap:9px; margin-bottom:20px; color:#34465e; font-weight:600; }.intent-check input { width:auto!important; margin-top:5px; accent-color:#eb7a00; }
+      :root {
+        --primary: #eb7a00;
+        --primary-dark: #bd6200;
+      }
+      .logo-domain,
+      .inline-link,
+      .section-header > a,
+      .pagination a,
+      .price,
+      .footer-links a:hover,
+      .main-nav > a:not(.nav-cta):hover,
+      .account-menu summary:hover {
+        color: #eb7a00;
+      }
+      .nav-cta,
+      .btn-primary {
+        background: #eb7a00;
+      }
+      .nav-cta:hover,
+      .btn-primary:hover {
+        background: #bd6200;
+      }
+      .btn-secondary {
+        background: #fff1df;
+        color: #a95300;
+      }
+      .btn-secondary:hover {
+        background: #ffe2bf;
+      }
+      .btn-wishlist:hover,
+      .btn-wishlist.active {
+        background: #fff5e8;
+        color: #eb7a00;
+      }
+      .hero {
+        background:
+          linear-gradient(
+            115deg,
+            rgba(61, 35, 12, 0.98),
+            rgba(189, 98, 0, 0.88)
+          ),
+          url("{% static "images/Banner2.jpeg" %}") center/cover;
+      }
+      .hero p {
+        color: #fff0db;
+      }
+      .hero .btn-primary {
+        color: #a95300;
+      }
+      .hero .btn-primary:hover {
+        background: #fff7ed;
+      }
+      .mobile-card:hover {
+        border-color: #f3c58e;
+      }
+      .payment-qr-card {
+        border-color: #eb7a00;
+      }
+      .empty-state a {
+        color: #eb7a00;
+      }
+      .filter-bar input:focus,
+      .filter-bar select:focus,
+      .styled-form input:focus,
+      .styled-form select:focus,
+      .styled-form textarea:focus {
+        border-color: #eb7a00;
+        box-shadow: 0 0 0 3px rgba(235, 122, 0, 0.14);
+      }
+      .site-footer {
+        background: #172235;
+        color: #b9c3d2;
+        padding: 46px 0 24px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.3fr 1fr;
+        gap: 34px;
+      }
+      .footer-column h3 {
+        color: #fff;
+        font-size: 1rem;
+        margin-bottom: 14px;
+        letter-spacing: 0;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font:
+          800 1.35rem/1 Manrope,
+          sans-serif;
+      }
+      .footer-brand img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+      }
+      .contact-map {
+        width: 100%;
+        overflow: hidden;
+        margin: 22px 0 30px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        background: #fff;
+      }
+      .contact-map iframe {
+        display: block;
+        width: 100%;
+        height: 340px;
+        border: 0;
+      }
+      .chat-agent {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 28px;
+        align-items: center;
+        margin: 38px 0 52px;
+        padding: 28px;
+        border: 1px solid #f3d4ad;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #fffaf3, #fff);
+        box-shadow: var(--shadow);
+      }
+      .chat-kicker {
+        color: #eb7a00;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+      }
+      .chat-intro h2 {
+        margin: 8px 0 10px;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+      }
+      .chat-intro p {
+        max-width: 320px;
+        color: var(--muted);
+      }
+      .chat-window {
+        overflow: hidden;
+        border: 1px solid #eadfd2;
+        border-radius: 16px;
+        background: #fff;
+      }
+      .chat-messages {
+        display: grid;
+        gap: 9px;
+        min-height: 126px;
+        max-height: 220px;
+        overflow: auto;
+        padding: 16px;
+        background: #fffaf5;
+      }
+      .chat-bubble {
+        width: fit-content;
+        max-width: 88%;
+        padding: 9px 12px;
+        border-radius: 12px;
+        font-size: 0.87rem;
+        line-height: 1.45;
+      }
+      .chat-bubble-agent {
+        background: #fff;
+        border: 1px solid #f0dfca;
+        color: #37465b;
+      }
+      .chat-bubble-user {
+        margin-left: auto;
+        background: #eb7a00;
+        color: #fff;
+      }
+      .chat-quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 11px 14px 4px;
+      }
+      .chat-quick-actions button {
+        padding: 7px 10px;
+        border: 1px solid #f0c892;
+        border-radius: 999px;
+        background: #fffaf3;
+        color: #a95300;
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .chat-quick-actions button:hover {
+        background: #eb7a00;
+        color: #fff;
+      }
+      .chat-form {
+        display: flex;
+        gap: 8px;
+        padding: 11px 14px 14px;
+      }
+      .chat-form input {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 11px;
+        border: 1px solid #d8e1eb;
+        border-radius: 9px;
+        outline: 0;
+      }
+      .chat-form input:focus {
+        border-color: #eb7a00;
+        box-shadow: 0 0 0 3px rgba(235, 122, 0, 0.12);
+      }
+      .chat-form button {
+        padding: 9px 14px;
+        border: 0;
+        border-radius: 9px;
+        background: #eb7a00;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media (max-width: 700px) {
+        .chat-agent {
+          grid-template-columns: 1fr;
+          margin: 28px 0 40px;
+          padding: 20px;
+        }
+      }
+      .footer-description {
+        margin-top: 14px;
+        max-width: 260px;
+        font-size: 0.88rem;
+        line-height: 1.7;
+      }
+      .footer-list {
+        display: grid;
+        gap: 8px;
+        list-style: none;
+        font-size: 0.88rem;
+      }
+      .footer-list a:hover {
+        color: #eb7a00;
+      }
+      .footer-contact {
+        display: grid;
+        gap: 8px;
+        list-style: none;
+        font-size: 0.88rem;
+      }
+      .footer-contact strong {
+        color: #fff;
+        font-weight: 600;
+      }
+      .social-links {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .social-links a {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid #40506a;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .social-links a:hover {
+        border-color: #eb7a00;
+        background: #eb7a00;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 38px;
+        padding-top: 18px;
+        border-top: 1px solid #334159;
+        font-size: 0.8rem;
+      }
+      @media (max-width: 800px) {
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 500px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 5px;
+        }
+      }
+      .chat-launcher {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 30;
+      }
+      .chat-launcher-button {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 16px 12px 13px;
+        border: 0;
+        border-radius: 999px;
+        background: #eb7a00;
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(145, 73, 0, 0.28);
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .chat-launcher-button:hover {
+        background: #bd6200;
+        transform: translateY(-2px);
+      }
+      .chat-launcher-button svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .chat-agent {
+        position: absolute;
+        right: 0;
+        bottom: 62px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        width: min(390px, calc(100vw - 32px));
+        margin: 0;
+        padding: 20px;
+        border: 1px solid #f3d4ad;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #fffaf3, #fff);
+        box-shadow: 0 18px 42px rgba(15, 35, 63, 0.18);
+      }
+      .chat-intro {
+        position: relative;
+      }
+      .chat-intro h2 {
+        margin: 6px 0 4px;
+        font-size: 1.45rem;
+      }
+      .chat-close {
+        position: absolute;
+        right: 0;
+        top: -5px;
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff1df;
+        color: #a95300;
+        cursor: pointer;
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+      .chat-launcher .chat-agent[hidden] {
+        display: none;
+      }
+      @media (max-width: 700px) {
+        .chat-launcher {
+          right: 16px;
+          bottom: 16px;
+        }
+        .chat-launcher-label {
+          display: none;
+        }
+        .chat-launcher-button {
+          width: 52px;
+          height: 52px;
+          justify-content: center;
+          padding: 0;
+        }
+        .chat-agent {
+          bottom: 64px;
+          right: -1px;
+          padding: 16px;
+        }
+      }
+      .chat-launcher .chat-agent[hidden] {
+        display: none !important;
+      }
+      .chat-launcher.is-open .chat-launcher-button {
+        border-radius: 50%;
+        width: 46px;
+        height: 46px;
+        justify-content: center;
+        padding: 0;
+      }
+      .chat-launcher.is-open .chat-launcher-label {
+        display: none;
+      }
+      .chat-typing {
+        color: #9a6b3a;
+        font-style: italic;
+        animation: chatPulse 1s ease-in-out infinite;
+      }
+      .market-price-card {
+        position: relative;
+      }
+      .market-price-popover {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 176px;
+        z-index: 4;
+        display: grid;
+        gap: 2px;
+        padding: 12px 14px;
+        border: 1px solid #f3c58e;
+        border-radius: 11px;
+        background: #fffaf3;
+        box-shadow: 0 12px 24px rgba(145, 73, 0, 0.18);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(6px);
+        transition:
+          opacity 0.18s,
+          transform 0.18s;
+      }
+      .market-price-card:hover .market-price-popover,
+      .market-price-card:focus-within .market-price-popover {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .market-price-popover span {
+        color: #a95300;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .market-price-popover strong {
+        color: #eb7a00;
+        font-size: 1.15rem;
+      }
+      .market-price-popover small {
+        color: #8b735c;
+        font-size: 0.72rem;
+      }
+      @keyframes chatPulse {
+        0%,
+        100% {
+          opacity: 0.45;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .payment-intent-card {
+        margin: 22px 0;
+        padding: 22px;
+        border: 1px solid #f3d4ad;
+        border-radius: 14px;
+        background: #fffaf3;
+      }
+      .payment-intent-card h3 {
+        margin-bottom: 10px;
+      }
+      .payment-intent-card ol {
+        display: grid;
+        gap: 7px;
+        padding-left: 20px;
+        color: #53657d;
+      }
+      .intent-check {
+        display: flex !important;
+        align-items: flex-start;
+        gap: 9px;
+        margin-bottom: 20px;
+        color: #34465e;
+        font-weight: 600;
+      }
+      .intent-check input {
+        width: auto !important;
+        margin-top: 5px;
+        accent-color: #eb7a00;
+      }
     </style>
   </head>
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="{% url 'home' %}" class="logo" aria-label="ReCell home"><img src="{% static 'images/logo.png.png' %}" alt=""><span>ReCell<span class="logo-domain">.np</span></span></a>
+        <a href="{% url 'home' %}" class="logo" aria-label="ReCell home"
+          ><img src="{% static 'images/logo.png.png' %}" alt="" /><span
+            >ReCell<span class="logo-domain">.np</span></span
+          ></a
+        >
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="{% url 'home' %}">Home</a><a href="{% url 'marketplace:mobile_list' %}">Browse</a><a href="{% url 'about' %}">About</a><a href="{% url 'contact' %}">Contact</a>
+          <a href="{% url 'home' %}">Home</a
+          ><a href="{% url 'marketplace:mobile_list' %}">Browse</a
+          ><a href="{% url 'about' %}">About</a
+          ><a href="{% url 'contact' %}">Contact</a>
           {% if user.is_authenticated %}
-            <a href="{% url 'marketplace:create_listing' %}" class="nav-cta">Sell a phone</a>
-            <details class="account-menu"><summary>{{ user.username }}</summary><div class="account-menu-panel"><a href="{% url 'accounts:dashboard' %}">My listings</a><a href="{% url 'accounts:purchases' %}">My purchases</a><a href="{% url 'marketplace:wishlist' %}">Wishlist</a><form method="post" action="{% url 'accounts:logout' %}" class="logout-form">{% csrf_token %}<button type="submit" class="account-menu-logout">Log out</button></form></div></details>
+          <a href="{% url 'marketplace:create_listing' %}" class="nav-cta"
+            >Sell a phone</a
+          >
+          <details class="account-menu">
+            <summary>{{ user.username }}</summary>
+            <div class="account-menu-panel">
+              <a href="{% url 'accounts:dashboard' %}">My listings</a
+              ><a href="{% url 'accounts:purchases' %}">My purchases</a
+              ><a href="{% url 'marketplace:wishlist' %}">Wishlist</a>
+              <form
+                method="post"
+                action="{% url 'accounts:logout' %}"
+                class="logout-form"
+              >
+                {% csrf_token %}<button
+                  type="submit"
+                  class="account-menu-logout"
+                >
+                  Log out
+                </button>
+              </form>
+            </div>
+          </details>
           {% else %}
-            <a href="{% url 'accounts:login' %}">Log in</a><a href="{% url 'accounts:register' %}" class="nav-cta">Get started</a>
+          <a href="{% url 'accounts:login' %}">Log in</a
+          ><a href="{% url 'accounts:register' %}" class="nav-cta"
+            >Get started</a
+          >
           {% endif %}
         </nav>
       </div>
     </header>
     <main class="container page-content">
-      {% if messages %}<ul class="messages">{% for message in messages %}<li class="message {{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
-      {% block content %}{% endblock %}
+      {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+        <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% block content %}{% endblock %}
     </main>
-    <div class="brands-banner"><img src="{% static 'images/brands.jpeg' %}" alt="Popular phone brands available on ReCell"></div>
+    <div
+      class="chat-launcher"
+      data-chat-widget
+      data-authenticated="{% if user.is_authenticated %}true{% else %}false{% endif %}"
+      data-initial-message="{% if user.is_authenticated %}Hi {{ user.username }}! I’m here to help you with listings, orders, or any phone question.{% else %}Hi! I can help you with phones, listings, payment, and product questions.{% endif %}"
+      data-browse-url="{% url 'marketplace:mobile_list' %}"
+      data-sell-url="{% url 'marketplace:create_listing' %}"
+      data-contact-url="{% url 'contact' %}"
+    >
+      <button
+        type="button"
+        class="chat-launcher-button"
+        data-chat-toggle
+        aria-expanded="false"
+        aria-controls="recell-chat-panel"
+        aria-label="Open ReCell Chat"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M7.5 9.5h9m-9 4h5m-7.7 6.1 1.2-2.5A7.5 7.5 0 0 1 4.5 11 7.5 7.5 0 0 1 12 3.5a7.5 7.5 0 0 1 7.5 7.5 7.5 7.5 0 0 1-7.5 7.5c-.8 0-1.6-.1-2.3-.4l-2.9 1.5Z"
+          />
+          <circle cx="9" cy="7" r="1" />
+          <circle cx="15" cy="7" r="1" /></svg
+        ><span class="chat-launcher-label">Chat with us</span>
+      </button>
+      <section
+        id="recell-chat-panel"
+        class="chat-agent"
+        aria-labelledby="chat-title"
+        hidden
+      >
+        <div class="chat-intro">
+          <div>
+            <span class="chat-kicker">ReCell Chat</span>
+            <h2 id="chat-title">How can I help?</h2>
+          </div>
+          <button
+            type="button"
+            class="chat-close"
+            data-chat-toggle
+            aria-label="Close ReCell Chat"
+          >
+            &times;
+          </button>
+          <p data-chat-description>
+            {% if user.is_authenticated %}Ask about your account, orders,
+            listings, or phones.{% else %}Ask about phones, listings, or payment
+            and delivery guidance.{% endif %}
+          </p>
+        </div>
+        <div class="chat-window" data-chat-window>
+          <div
+            class="chat-messages"
+            data-chat-messages
+            aria-live="polite"
+          ></div>
+          <div class="chat-quick-actions" data-chat-actions></div>
+          <form class="chat-form" data-chat-form>
+            <label class="sr-only" for="chat-input">Ask ReCell Chat</label
+            ><input
+              id="chat-input"
+              name="message"
+              type="text"
+              placeholder="Type your question..."
+              autocomplete="off"
+            /><button type="submit" aria-label="Send message">Send</button>
+          </form>
+        </div>
+      </section>
+    </div>
+    <div class="brands-banner">
+      <img
+        src="{% static 'images/brands.jpeg' %}"
+        alt="Popular phone brands available on ReCell"
+      />
+    </div>
     <footer class="site-footer">
       <div class="container footer-grid">
-        <div class="footer-column"><a href="{% url 'home' %}" class="footer-brand"><img src="{% static 'images/logo.png.png' %}" alt="ReCell logo"><span>ReCell<span class="logo-domain">.np</span></span></a><p class="footer-description">A trusted marketplace for quality pre-owned phones in Nepal. Better phones deserve a second life.</p></div>
-        <div class="footer-column"><h3>Quick links</h3><ul class="footer-list"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'marketplace:mobile_list' %}">Browse phones</a></li><li><a href="{% url 'marketplace:create_listing' %}">Sell your phone</a></li><li><a href="{% url 'about' %}">About us</a></li><li><a href="{% url 'contact' %}">Contact us</a></li></ul></div>
-        <div class="footer-column"><h3>Contact us</h3><ul class="footer-contact"><li><strong>Address</strong><br>Newroad, Kathmandu, Nepal</li><li><strong>Call</strong><br><a href="tel:+9779868731189">+977-9868731189</a></li><li><strong>Email</strong><br><a href="mailto:ak6721818@gmail.com">ak6721818@gmail.com</a></li></ul></div>
-        <div class="footer-column"><h3>Business hours</h3><p>Sunday – Friday<br><strong>9:00 AM – 7:00 PM</strong></p><h3 style="margin-top:20px">Follow us</h3><div class="social-links"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Twitter">𝕏</a></div></div>
+        <div class="footer-column">
+          <a href="{% url 'home' %}" class="footer-brand"
+            ><img
+              src="{% static 'images/logo.png.png' %}"
+              alt="ReCell logo"
+            /><span>ReCell<span class="logo-domain">.np</span></span></a
+          >
+          <p class="footer-description">
+            A trusted marketplace for quality pre-owned phones in Nepal. Better
+            phones deserve a second life.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick links</h3>
+          <ul class="footer-list">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li>
+              <a href="{% url 'marketplace:mobile_list' %}">Browse phones</a>
+            </li>
+            <li>
+              <a href="{% url 'marketplace:create_listing' %}"
+                >Sell your phone</a
+              >
+            </li>
+            <li><a href="{% url 'about' %}">About us</a></li>
+            <li><a href="{% url 'contact' %}">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact us</h3>
+          <ul class="footer-contact">
+            <li><strong>Address</strong><br />Newroad, Kathmandu, Nepal</li>
+            <li>
+              <strong>Call</strong><br /><a href="tel:+9779868731189"
+                >+977-9868731189</a
+              >
+            </li>
+            <li>
+              <strong>Email</strong><br /><a href="mailto:ak6721818@gmail.com"
+                >ak6721818@gmail.com</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Business hours</h3>
+          <p>Sunday – Friday<br /><strong>9:00 AM – 7:00 PM</strong></p>
+          <h3 style="margin-top: 20px">Follow us</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">f</a
+            ><a href="#" aria-label="Instagram">ig</a
+            ><a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
       </div>
-      <div class="container footer-bottom"><span>&copy; {% now "Y" %} ReCell Nepal. All rights reserved.</span><span>Created by Abinash, Rounak &amp; Ashok</span></div>
+      <div class="container footer-bottom">
+        <span>&copy; {% now "Y" %} ReCell Nepal. All rights reserved.</span
+        ><span>Created by Abinash, Rounak &amp; Ashok</span>
+      </div>
     </footer>
     <script src="{% static 'js/main.js' %}?v=3"></script>
   </body>

@@ -9,7 +9,7 @@ marketplace/views.py don't break.
 """
 
 from binascii import Error as BinasciiError
-from django.contrib.auth import login, logout
+from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import send_mail
@@ -23,6 +23,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import RegisterForm
 from marketplace.models import Payment
 
+User = get_user_model()
 
 def _safe_redirect(request, fallback="home"):
     next_url = request.POST.get("next") or request.GET.get("next")

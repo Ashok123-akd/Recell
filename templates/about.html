@@ -1,22 +1,85 @@
-{% extends "base.html" %}
-{% load static %}
-{% block title %}About Us{% endblock %}
-{% block content %}
-<img class="page-banner" src="{% static 'images/Banner2.jpeg' %}" alt="ReCell Shop phone brands">
+{% extends "base.html" %} {% load static %} {% block title %}About Us{% endblock
+%} {% block content %}
+<img
+  class="page-banner"
+  src="{% static 'images/Banner2.jpeg' %}"
+  alt="ReCell Shop phone brands"
+/>
+
 <section class="section narrow page-copy">
-    <h1>About Us</h1>
-    <p>ReCell.np is a Kathmandu-based marketplace for pre-owned mobile phones. We make it easier to find a reliable device at a fair price, while helping good phones stay useful for longer.</p>
+  <h1>About ReCell</h1>
+  <p>
+    ReCell.np is a Kathmandu-based marketplace for pre-owned mobile phones. We
+    help buyers find reliable devices at the right price, while giving sellers a
+    simple way to list locally and sell safely.
+  </p>
+</section>
 
-    <h2>How ReCell.np works</h2>
-    <p>Every listing includes condition, storage, battery health, location, photos, and price information so buyers can make an informed choice. When you are ready to buy, scan our payment QR, submit your transaction reference, and our team verifies the payment before delivery begins.</p>
+<section class="section cards-grid">
+  <article class="feature-card">
+    <h3>Trusted listings</h3>
+    <p>
+      Every phone includes condition details, storage, battery health, location,
+      and real photos so buyers can shop with confidence.
+    </p>
+  </article>
+  <article class="feature-card">
+    <h3>Verified flow</h3>
+    <p>
+      Payments are confirmed before delivery begins, which keeps both buyers and
+      sellers protected.
+    </p>
+  </article>
+  <article class="feature-card">
+    <h3>Local support</h3>
+    <p>
+      We focus on Kathmandu users with a clean experience, helpful guidance, and
+      payment verification built into the process.
+    </p>
+  </article>
+</section>
 
-    <h2>Our promise</h2>
-    <p>We focus on clear information, transparent pricing, and human support. Your purchase status stays visible in your account, from payment verification through delivery.</p>
+<section class="section about-grid">
+  <div>
+    <h2>What makes ReCell different</h2>
+    <p>
+      We combine clear device details, honest pricing, and a verification-first
+      process with friendly support for buyers and sellers.
+    </p>
+  </div>
+  <div class="stats-grid">
+    <article class="value-card">
+      <strong>Clear listings</strong>
+      <p>
+        Every listing shows condition, storage, battery life, and pricing
+        detail.
+      </p>
+    </article>
+    <article class="value-card">
+      <strong>Verified payments</strong>
+      <p>
+        Payment approval happens before delivery, reducing risk for both sides.
+      </p>
+    </article>
+    <article class="value-card">
+      <strong>Fast support</strong>
+      <p>
+        Our team is available to help with listings, purchases, and delivery
+        questions.
+      </p>
+    </article>
+  </div>
+</section>
 
-    <h2>For sellers</h2>
-    <p>List your phone with accurate details and photos to reach interested buyers. You remain in control of your listing until it is sold.</p>
-    <p>SecondHand Mobile is a student project built with Django. Our goal is to make buying and selling
-    used phones simple, transparent, and safe by showing clear condition details, honest pricing, and
-    direct seller contact — no middlemen.</p>
+<section class="section page-copy">
+  <h2>Built as a student project</h2>
+  <p>
+    ReCell started as a Django-based student project with a simple goal: make
+    used phone buying and selling transparent, easy, and safe.
+  </p>
+  <p>
+    We believe good phones deserve a second life, and honest listings are the
+    best way to help them find it.
+  </p>
 </section>
 {% endblock %}

@@ -1,33 +1,95 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% load static %}
+
 {% block title %}Contact Us{% endblock %}
+
 {% block content %}
-<img class="page-banner" src="{% static 'images/Banner3.jpeg' %}" alt="ReCell Shop">
-<section class="section narrow page-copy">
+  <img class="page-banner" src="{% static 'images/Banner3.jpeg' %}" alt="ReCell Shop" />
+
+  <section class="section narrow page-copy">
     <h1>Contact Us</h1>
-    <p>Need help with a listing, a QR payment, or a delivery update? Our support team is here to help.</p>
-    <p>Have a question or found a problem with a listing? Reach out — we'd love to hear from you.</p>
-    <ul class="contact-list">
-        <li>Email: support@secondhandmobile.example</li>
-        <li>Phone: +977-9800000000</li>
-        <li>Location: Kathmandu, Nepal</li>
-    </ul>
+    <p>
+      Need help with a listing, a QR payment, or a delivery update? Our support
+      team is here to help.
+    </p>
+    <p>
+      Have a question or found a problem with a listing? Reach out — we'd love to
+      hear from you.
+    </p>
+  </section>
 
+  <section class="section contact-grid">
+    <article class="contact-card">
+      <h3>Email support</h3>
+      <p>
+        <a class="inline-link" href="mailto:support@secondhandmobile.example">
+          support@secondhandmobile.example
+        </a>
+      </p>
+    </article>
+    <article class="contact-card">
+      <h3>Call us</h3>
+      <p>
+        <a class="inline-link" href="tel:+9779800000000">+977-9800000000</a>
+      </p>
+    </article>
+    <article class="contact-card">
+      <h3>Support hours</h3>
+      <p>Sunday – Friday, 9:00 AM – 7:00 PM</p>
+    </article>
+  </section>
+
+  <section class="section narrow page-copy">
     <h2>Find us</h2>
-    <div class="contact-map">
-        <iframe
-            src="https://www.google.com/maps?q=New+Road,+Kathmandu,+Nepal&output=embed"
-            title="Map showing New Road, Kathmandu, Nepal"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen>
-        </iframe>
-    </div>
+  </section>
+  <div class="contact-map">
+    <iframe
+      src="https://www.google.com/maps?q=New+Road,+Kathmandu,+Nepal&output=embed"
+      title="Map showing New Road, Kathmandu, Nepal"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  </div>
 
+  <section class="section cards-grid">
+    <article class="feature-card">
+      <h3>Payment verification</h3>
+      <p>
+        Learn how QR payment confirmation works and what to do after you send a
+        transaction reference.
+      </p>
+    </article>
+    <article class="feature-card">
+      <h3>Listing support</h3>
+      <p>
+        Get tips on making your listing more attractive and resolving buyer or
+        seller questions.
+      </p>
+    </article>
+    <article class="feature-card">
+      <h3>Report an issue</h3>
+      <p>
+        Found a suspicious listing or inaccurate detail? Tell us and we’ll review
+        it promptly.
+      </p>
+    </article>
+  </section>
+
+  <section class="section narrow page-copy">
     <h2>Payment and delivery support</h2>
-    <p>After you submit your QR payment reference, please allow time for manual verification. Once it is verified, you will receive a confirmation email and can follow delivery progress from <a class="inline-link" href="{% url 'accounts:purchases' %}">My Purchases</a>.</p>
+    <p>
+      After you submit your QR payment reference, please allow time for manual
+      verification. Once it is verified, you will receive a confirmation email
+      and can follow delivery progress from
+      <a class="inline-link" href="{% url 'accounts:purchases' %}">My Purchases</a>.
+    </p>
 
     <h2>Reporting a listing</h2>
-    <p>If a listing contains inaccurate information or raises a concern, email us with the listing name and a short description. We will review it as soon as possible.</p>
-</section>
+    <p>
+      If a listing contains inaccurate information or raises a concern, email us
+      with the listing name and a short description. We will review it as soon as
+      possible.
+    </p>
+  </section>
 {% endblock %}

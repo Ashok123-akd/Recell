@@ -1,27 +1,147 @@
-{% extends "base.html" %}
-{% block title %}ReCell Nepal | Pre-owned phones you can trust{% endblock %}
-{% block content %}
+{% extends "base.html" %} {% block title %}ReCell Nepal | Pre-owned phones you
+can trust{% endblock %} {% block content %}
 <section class="hero">
   <h1>A smarter way to find your next phone.</h1>
-  <p>Shop quality pre-owned phones from people nearby, with the details you need to buy confidently.</p>
-  <div class="hero-actions"><a href="{% url 'marketplace:mobile_list' %}" class="btn btn-primary">Browse phones</a><a href="{% url 'marketplace:create_listing' %}" class="btn btn-secondary">Sell your phone</a></div>
+  <p>
+    Shop quality pre-owned phones from people nearby, with the details you need
+    to buy confidently.
+  </p>
+  <div class="hero-actions">
+    <a href="{% url 'marketplace:mobile_list' %}" class="btn btn-primary"
+      >Browse phones</a
+    ><a href="{% url 'marketplace:create_listing' %}" class="btn btn-secondary"
+      >Sell your phone</a
+    >
+  </div>
 </section>
-<div class="chat-launcher" data-chat-widget>
-  <button type="button" class="chat-launcher-button" data-chat-toggle aria-expanded="false" aria-controls="recell-chat-panel" aria-label="Open ReCell Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 9.5h9m-9 4h5m-7.7 6.1 1.2-2.5A7.5 7.5 0 0 1 4.5 11 7.5 7.5 0 0 1 12 3.5a7.5 7.5 0 0 1 7.5 7.5 7.5 7.5 0 0 1-7.5 7.5c-.8 0-1.6-.1-2.3-.4l-2.9 1.5Z"/><circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg><span class="chat-launcher-label">Chat with us</span></button>
-  <section id="recell-chat-panel" class="chat-agent" aria-labelledby="chat-title" hidden data-browse-url="{% url 'marketplace:mobile_list' %}" data-sell-url="{% url 'marketplace:create_listing' %}" data-contact-url="{% url 'contact' %}">
-    <div class="chat-intro"><div><span class="chat-kicker">RECELl CHAT</span><h2 id="chat-title">How can we help?</h2></div><button type="button" class="chat-close" data-chat-toggle aria-label="Close ReCell Chat">&times;</button><p>Ask about buying, selling, payments, or support.</p></div>
-    <div class="chat-window" data-chat-window><div class="chat-messages" data-chat-messages aria-live="polite"><div class="chat-bubble chat-bubble-agent">Hi! I’m ReCell Chat. What can I help you with today?</div></div><div class="chat-quick-actions" data-chat-actions><button type="button" data-chat-intent="buy">Buy a phone</button><button type="button" data-chat-intent="sell">Sell my phone</button><button type="button" data-chat-intent="payment">Payment help</button><button type="button" data-chat-intent="support">Support</button></div><form class="chat-form" data-chat-form><label class="sr-only" for="chat-input">Ask ReCell Chat</label><input id="chat-input" name="message" type="text" placeholder="Type your question..." autocomplete="off"><button type="submit" aria-label="Send message">Send</button></form></div>
-  </section>
-</div>
+<section class="section cards-grid">
+  <article class="feature-card">
+    <h3>Verified device details</h3>
+    <p>
+      Every listing includes battery health, storage, condition, and multiple
+      images so you know what you’re buying.
+    </p>
+  </article>
+  <article class="feature-card">
+    <h3>Local support, faster delivery</h3>
+    <p>
+      Buy and sell across Kathmandu with direct support and payment verification
+      before delivery begins.
+    </p>
+  </article>
+  <article class="feature-card">
+    <h3>Safe payments made simple</h3>
+    <p>
+      Use our QR payment flow and transaction verification to keep purchases
+      secure and transparent.
+    </p>
+  </article>
+</section>
 <section class="section">
-  <div class="section-header"><div><p class="page-lead">Freshly added</p><h2>Newest listings</h2></div><a href="{% url 'marketplace:mobile_list' %}">View all &rarr;</a></div>
+  <div class="section-header">
+    <div>
+      <p class="page-lead">How it works</p>
+      <h2>Start with confidence</h2>
+    </div>
+    <a href="{% url 'accounts:register' %}">Create account &rarr;</a>
+  </div>
+  <div class="cards-grid">
+    <article class="value-card">
+      <h3>Browse honest listings</h3>
+      <p>
+        Find phones with real condition details, clear pricing, and nearby
+        seller locations.
+      </p>
+    </article>
+    <article class="value-card">
+      <h3>Choose your phone</h3>
+      <p>
+        Use filters for brand, RAM, storage, and price so you can compare the
+        best matches quickly.
+      </p>
+    </article>
+    <article class="value-card">
+      <h3>Pay and track</h3>
+      <p>
+        Submit your transaction reference after payment and follow delivery
+        progress from your account.
+      </p>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header">
+    <div>
+      <p class="page-lead">FAQ</p>
+      <h2>Questions people ask most</h2>
+    </div>
+  </div>
+  <div class="faq-grid">
+    <article class="faq-item">
+      <h3>How do I verify a payment?</h3>
+      <p>
+        Scan the QR code, send the payment reference, and we verify it before
+        the seller ships the phone.
+      </p>
+    </article>
+    <article class="faq-item">
+      <h3>Can I sell without registering?</h3>
+      <p>
+        Not yet. Registration keeps buyer and seller details secure and makes it
+        easier to manage listings.
+      </p>
+    </article>
+    <article class="faq-item">
+      <h3>Are prices negotiable?</h3>
+      <p>
+        Yes. Each listing includes a seller note — you can connect through the
+        site and discuss the final price.
+      </p>
+    </article>
+    <article class="faq-item">
+      <h3>What if a listing is inaccurate?</h3>
+      <p>
+        Report the listing and our team will review it quickly. We want every
+        listing to stay honest and useful.
+      </p>
+    </article>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header">
+    <div>
+      <p class="page-lead">Freshly added</p>
+      <h2>Newest listings</h2>
+    </div>
+    <a href="{% url 'marketplace:mobile_list' %}">View all &rarr;</a>
+  </div>
   <div class="mobile-grid">
     {% for mobile in latest_mobiles %}
-      <a href="{% url 'marketplace:mobile_detail' mobile.pk %}" class="mobile-card">
-        {% with images=mobile.images.all %}{% if images %}<img src="{{ images.0.image.url }}" alt="{{ mobile.brand }} {{ mobile.model_name }}">{% else %}<div class="mobile-card-placeholder">No image available</div>{% endif %}{% endwith %}
-        <div class="mobile-card-body"><h3>{{ mobile.brand }} {{ mobile.model_name }}</h3><p class="price">Rs. {{ mobile.price }}</p><p class="meta">{{ mobile.condition|title }} &middot; {{ mobile.ram_gb }}GB / {{ mobile.storage_gb }}GB</p></div>
-      </a>
-    {% empty %}<p class="empty-state">No listings yet — be the first to <a href="{% url 'marketplace:create_listing' %}">sell a phone</a>.</p>{% endfor %}
+    <a
+      href="{% url 'marketplace:mobile_detail' mobile.pk %}"
+      class="mobile-card"
+    >
+      {% with images=mobile.images.all %}{% if images %}<img
+        src="{{ images.0.image.url }}"
+        alt="{{ mobile.brand }} {{ mobile.model_name }}"
+      />{% else %}
+      <div class="mobile-card-placeholder">No image available</div>
+      {% endif %}{% endwith %}
+      <div class="mobile-card-body">
+        <h3>{{ mobile.brand }} {{ mobile.model_name }}</h3>
+        <p class="price">Rs. {{ mobile.price }}</p>
+        <p class="meta">
+          {{ mobile.condition|title }} &middot; {{ mobile.ram_gb }}GB / {{
+          mobile.storage_gb }}GB
+        </p>
+      </div>
+    </a>
+    {% empty %}
+    <p class="empty-state">
+      No listings yet — be the first to
+      <a href="{% url 'marketplace:create_listing' %}">sell a phone</a>.
+    </p>
+    {% endfor %}
   </div>
 </section>
 {% endblock %}
