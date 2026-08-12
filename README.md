@@ -109,7 +109,54 @@ Xiaomi...) and **Categories** — the "sell a phone" form and the filter bar bot
 
 ---
 
-## 5. Testing checklist (for Ashok's "integration & testing" role)
+## 5. Google sign-in (Firebase) setup
+
+The site ships with a "Sign in with Google" button and the full backend flow
+(Firebase ID-token verification, auto account creation/login). To make it work
+you need a free Firebase project:
+
+1. Go to <https://console.firebase.google.com/> and **Add project**.
+2. In **Authentication → Sign-in method**, enable **Google**.
+3. In **Project settings → Your apps**, add a **Web app** and copy:
+   - API key → `FIREBASE_API_KEY`
+   - Auth domain → `FIREBASE_AUTH_DOMAIN`
+   - Project ID → `FIREBASE_PROJECT_ID`
+4. In **Project settings → Service accounts**, click **Generate new private
+   key** and download the JSON, then either:
+   - `FIREBASE_ADMIN_CREDENTIALS=C:\path\to\serviceAccountKey.json` (path), or
+   - `FIREBASE_ADMIN_CREDENTIALS_JSON={ ... }` (the JSON itself, one line)
+5. Copy `.env.example` to `.env` and fill in all five values.
+6. (Optional) In Firebase **Authentication → Settings → Authorized domains**,
+   add `127.0.0.1` so your `http://127.0.0.1:8000` dev server is allowed.
+
+The Google button appears on the login page either enabled (when all
+credentials are present) or with a helpful setup hint (when they aren't).
+
+## 6. Real Gmail email delivery
+
+By default verification emails print to the Django console. To send real
+emails from a Gmail account:
+
+1. Turn on **2-Step Verification** for your Google account:
+   Google Account → Security → 2-Step Verification.
+2. Create an **App Password**: Google Account → Security → App passwords →
+   select **Mail** → generate (you get a 16-character password).
+3. Put them in `.env`:
+
+   ```dotenv
+   EMAIL_HOST_USER=yourname@gmail.com
+   EMAIL_HOST_PASSWORD=the-16-char-app-password
+   ```
+
+   When `EMAIL_HOST_USER` is set, SMTP delivery via `smtp.gmail.com:587`
+   (TLS) is enabled automatically and `DEFAULT_FROM_EMAIL` defaults to your
+   Gmail address.
+
+> Never use your normal Gmail password — Google blocks it. Use the App
+> Password only.
+> The `.env` file is git-ignored; `.env.example` documents every variable.
+
+## 7. Testing checklist (for Ashok's "integration & testing" role)
 
 - [ ] Register a new user, log in, log out
 - [ ] Create a listing with an image, confirm it shows on the home page
@@ -123,7 +170,7 @@ Xiaomi...) and **Categories** — the "sell a phone" form and the filter bar bot
 
 ---
 
-## 6. Handing this to Rounak
+## 8. Handing this to Rounak
 
 Everything Rounak needs to touch lives in:
 - `templates/` (all `.html` files)

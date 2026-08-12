@@ -15,6 +15,32 @@ versions (or merge the two repos), then re-run migrations.
 from pathlib import Path
 import os
 
+
+def _load_dotenv():
+    """
+    Load KEY=VALUE pairs from a .env file in the project root so secrets
+    (Firebase keys, Gmail app password) never need to be hard-coded.
+    Works without python-dotenv installed; set the .env like this:
+
+        FIREBASE_API_KEY=...
+        EMAIL_HOST_USER=you@gmail.com
+    """
+    dotenv_path = Path(__file__).resolve().parent.parent / ".env"
+    if not dotenv_path.exists():
+        return
+    for line in dotenv_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ.setdefault(key, value)
+
+
+_load_dotenv()
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "django-insecure-change-this-before-deploying"
@@ -95,13 +121,36 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Development prints confirmation emails in the terminal. Set DJANGO_EMAIL_BACKEND
-# and SMTP settings in production to deliver them to buyers.
+# Gmail SMTP — set EMAIL_HOST_USER (your Gmail address) and EMAIL_HOST_PASSWORD
+# (a 16-character Google App Password, NOT your normal Gmail password) in your
+# .env file to send real verification/payment emails. Without them, emails print
+# to the Django console so local development still works.
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@recell.np")
 EMAIL_BACKEND = os.environ.get(
     "DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
 )
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@recell.np")
+# When EMAIL_HOST_USER is set, automatically switch to real Gmail SMTP delivery.
+if os.environ.get("EMAIL_HOST_USER"):
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
+    EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+    EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "true").lower() in ("1", "true", "yes")
+    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+    if os.environ.get("DEFAULT_FROM_EMAIL"):
+        DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "")
+    else:
+        DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
+
+# Firebase client settings for Google login via Firebase Authentication.
+FIREBASE_API_KEY = os.environ.get("FIREBASE_API_KEY", "")
+FIREBASE_AUTH_DOMAIN = os.environ.get("FIREBASE_AUTH_DOMAIN", "")
+FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "")
+
+# Firebase Admin credentials for backend ID token verification.
+FIREBASE_ADMIN_CREDENTIALS = os.environ.get("FIREBASE_ADMIN_CREDENTIALS", "")
+FIREBASE_ADMIN_CREDENTIALS_JSON = os.environ.get("FIREBASE_ADMIN_CREDENTIALS_JSON", "")

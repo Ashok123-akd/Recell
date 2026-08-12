@@ -2,20 +2,148 @@
 {% block title %}Login{% endblock %}
 {% block content %}
 <section class="section narrow">
-    <h1>Login</h1>
-    <form method="post" class="styled-form">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ next }}">
-        {% for field in form %}
-            <div class="form-row">
-                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                {{ field }}
-                {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
-            </div>
-        {% endfor %}
-        <button type="submit" class="btn btn-primary">Login</button>
-    </form>
-    <p><a href="{% url 'accounts:password_reset' %}">Forgot your password?</a></p>
-    <p>No account? <a href="{% url 'accounts:register' %}">Register here</a>.</p>
+  <h1>Login</h1>
+  <form method="post" class="styled-form">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}" />
+    {% if form.non_field_errors %} {% for error in form.non_field_errors %}
+    <p class="field-error">{{ error }}</p>
+    {% endfor %} {% endif %} {% for field in form %}
+    <div class="form-row">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }} {% for error in field.errors %}
+      <p class="field-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+
+  <div class="section narrow" style="margin-top: 24px; text-align: center">
+    <div
+      class="google-divider"
+      style="
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        color: var(--muted, #6b7a90);
+        font-size: 0.82rem;
+      "
+    >
+      <span style="flex: 1; height: 1px; background: #dfe5ec"></span>
+      <span>or</span>
+      <span style="flex: 1; height: 1px; background: #dfe5ec"></span>
+    </div>
+
+    {% if firebase_enabled %}
+    <button
+      id="google-signin-button"
+      type="button"
+      class="btn btn-secondary"
+      style="
+        width: 100%;
+        max-width: 320px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      "
+    >
+      <img
+        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+        alt="Google logo"
+        width="20"
+        height="20"
+      />
+      Sign in with Google
+    </button>
+    {% elif not firebase_client_configured %}
+    <p class="field-error" style="text-align: center; margin-bottom: 6px">
+      Google sign-in is not configured yet.
+    </p>
+    <p style="font-size: 0.85rem; color: var(--muted, #6b7a90)">
+      <a href="https://console.firebase.google.com/"
+        >Create a Firebase project</a
+      >, enable <strong>Google</strong> in Authentication → Sign-in method,
+      then add the web app credentials to your
+      <code>.env</code> file.
+    </p>
+    {% else %}
+    <p class="field-error" style="text-align: center; margin-bottom: 6px">
+      Google sign-in needs one more setup step.
+    </p>
+    <p style="font-size: 0.85rem; color: var(--muted, #6b7a90)">
+      The browser credentials (<code>FIREBASE_API_KEY</code>,
+      <code>FIREBASE_AUTH_DOMAIN</code>, <code>FIREBASE_PROJECT_ID</code>)
+      are set. Add the service-account credentials
+      (<code>FIREBASE_ADMIN_CREDENTIALS</code> or
+      <code>FIREBASE_ADMIN_CREDENTIALS_JSON</code>) to finish the setup.
+    </p>
+    {% endif %}
+  </div>
+
+  <p><a href="{% url 'accounts:password_reset' %}">Forgot your password?</a></p>
+  <p>No account? <a href="{% url 'accounts:register' %}">Register here</a>.</p>
 </section>
+
+{% if firebase_enabled %}
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script>
+  (function () {
+    const firebaseConfig = {
+      apiKey: "{{ firebase_config.apiKey|escapejs }}",
+      authDomain: "{{ firebase_config.authDomain|escapejs }}",
+      projectId: "{{ firebase_config.projectId|escapejs }}",
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    function getCookie(name) {
+      const cookies = document.cookie.split(";").map((c) => c.trim());
+      const match = cookies.find((c) => c.startsWith(name + "="));
+      return match ? decodeURIComponent(match.split("=")[1]) : null;
+    }
+
+    document
+      .getElementById("google-signin-button")
+      .addEventListener("click", async () => {
+        const button = document.getElementById("google-signin-button");
+        button.disabled = true;
+        button.textContent = "Signing in...";
+        try {
+          const result = await auth.signInWithPopup(provider);
+          const idToken = await result.user.getIdToken();
+          const nextUrl = "{{ next|default:'/' }}";
+          const response = await fetch("{% url 'accounts:firebase_login' %}", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCookie("csrftoken"),
+            },
+            body: JSON.stringify({ idToken, next: nextUrl }),
+          });
+          if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Google sign-in failed");
+          }
+          const data = await response.json();
+          window.location.href = data.next || "/";
+        } catch (error) {
+          console.error(error);
+          alert(
+            "Google sign-in failed. Check the browser console for details."
+          );
+          button.disabled = false;
+          button.innerHTML =
+            '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo" width="20" height="20" /> Sign in with Google';
+        }
+      });
+  })();
+</script>
+{% endif %}
 {% endblock %}

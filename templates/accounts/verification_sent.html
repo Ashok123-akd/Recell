@@ -1,1 +1,20 @@
-{% extends "base.html" %}{% block title %}Verify your email{% endblock %}{% block content %}<section class="section narrow"><h1>Check your email</h1><p class="page-lead">We sent a verification link to <strong>{{ email }}</strong>. Open it to activate your ReCell account.</p><p class="page-lead">For local development, the email appears in the Django console.</p></section>{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}Verify your email{% endblock %}
+
+{% block content %}
+<section class="section narrow">
+  <h1>Check your email</h1>
+  <p class="page-lead">
+    We sent a verification link to <strong>{{ email }}</strong>. Open it to
+    activate your ReCell account.
+  </p>
+  {% if email_to_console %}
+  <p class="page-lead">
+    Gmail delivery is not configured yet, so the email was printed to the Django
+    console (the terminal where <code>runserver</code> is running). Paste the
+    link from there into your browser to activate your account.
+  </p>
+  {% endif %}
+</section>
+{% endblock %}
